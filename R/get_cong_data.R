@@ -55,6 +55,12 @@ get_cong_data <- function(states = NULL,
     NULL
   })
   
+  if (is.null(codebook) || is.null(congress)) {
+    message("Could not load CongressData; returning NULL. ",
+            "Check your internet connection or try again later.")
+    return(invisible(NULL))
+  }
+  
   panel_vars <- c("state","st","firstname","lastname","bioguide","year","start","end",
                   "district_number","congress_number",
                   "bioguide","govtrack","wikipedia","wikidata",

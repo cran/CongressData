@@ -86,6 +86,12 @@ get_var_info <- function(var_names = NULL, related_to = NULL){
     stop("related_to must be a string or character vector.")
   }
   
+  if (is.null(data)) {
+    message("Could not load the CongressData codebook; returning NULL. ",
+            "Check your internet connection or try again later.")
+    return(invisible(NULL))
+  }
+  
   if(length(var_names) > 0){
     vars <- paste0(var_names,  collapse = "|")
     data <- data %>%
